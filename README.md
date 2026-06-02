@@ -84,8 +84,6 @@ Other notes
 - After changing `backend/.env`, restart the backend to pick up environment changes.
 - For production, use a process manager (PM2, systemd) or containerization and inject secrets using your hosting provider's secret manager.
 
-If you'd like, I can also create a `docker-compose.yml` to run MongoDB + backend + frontend together.
-
 
 ### Environment Variable Guide
 
@@ -110,24 +108,5 @@ MONGODB_URI=mongodb://localhost:27017/truthlayer
 SECRET_KEY=supersecretvalue
 GEMINI_API_KEY=sk-REPLACE_WITH_YOUR_KEY
 TAVILY_API_KEY=REPLACE_WITH_YOUR_TAVILY_KEY
-GEMINI_MODEL=gemini-1.0
 PORT=8000
-DEBUG=true
 ```
-
-Frontend (optional)
-
-The frontend currently reads authentication tokens from `localStorage`. If you add environment-time variables for build-time (e.g. Vite), use a `.env` or `.env.local` in the `frontend/` folder and prefix variables with `VITE_` (e.g. `VITE_API_BASE_URL`).
-
-Security and best practices
-
-- Never commit `.env` to Git. Add `backend/.env` to `.gitignore`.
-- Use a secrets store or CI environment variables for production deployments.
-- Rotate keys if they are leaked; restrict API keys by origin/IP when possible.
-
-Where the app reads these variables
-
-- Backend: `backend/main.py`, `backend/services/*.py`, and `backend/database/mongodb.py` call `load_dotenv` explicitly to load `backend/.env`.
-
-If you need help generating a production-ready `.env` or wiring secrets into a hosting provider, I can provide a template for Azure / Docker / GitHub Actions.
-
