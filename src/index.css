@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background min-h-screen selection:bg-primary/30 selection:text-primary font-sans antialiased;
+    background-color: #faf8ff;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(140, 113, 100, 0.1);
+}
+
+.mesh-gradient {
+  background-image: radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.05) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.03) 0px, transparent 50%);
+}
+
+.mesh-bg {
+  background-color: #faf8ff;
+  background-image: 
+      radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+}
+
+.gradient-cta {
+  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+}
+
+.ai-accent {
+  background: rgba(218, 38, 118, 0.05);
+  border: 1px solid rgba(218, 38, 118, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes pulse-border {
+  0% { border-color: rgba(249, 115, 22, 0.2); }
+  50% { border-color: rgba(249, 115, 22, 0.6); }
+  100% { border-color: rgba(249, 115, 22, 0.2); }
+}
+
+.active-dropzone {
+  animation: pulse-border 2s infinite ease-in-out;
+}
+
+/* Material symbols global style settings */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
